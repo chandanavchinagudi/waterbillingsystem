@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Billing System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💧 Water Billing System</h1>
+
+    <!-- Form -->
+    <div class="form-container">
+      <h2>New Bill</h2>
+      <form id="billForm">
+        <input type="text" id="customerName" placeholder="Customer Name" required>
+        <input type="text" id="meterNumber" placeholder="Meter Number" required>
+        <input type="number" id="prevReading" placeholder="Previous Reading (m³)" required min="0">
+        <input type="number" id="currReading" placeholder="Current Reading (m³)" required min="0">
+        <button type="submit">Calculate Bill</button>
+      </form>
+    </div>
+
+    <!-- Bill Preview -->
+    <div id="billPreview" class="bill-preview"></div>
+
+    <!-- Bills List -->
+    <h2>Bills History</h2>
+    <input type="text" id="searchInput" placeholder="Search by name or meter..." onkeyup="filterBills()">
+    
+    <table id="billsTable">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Meter</th>
+          <th>Consumption</th>
+          <th>Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="billsBody"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
